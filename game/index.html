@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonberry Midnight GP — drift the mushroom forest, steal first place</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1026;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 0%,#1b2450 0%,#0b1026 70%)}
+  canvas{width:min(100vw,160vh);height:min(62.5vw,100vh);display:block;border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+  .touch{position:fixed;bottom:14px;display:none;gap:10px;z-index:5}
+  .touch.left{left:14px}.touch.right{right:14px}
+  .touch button{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
+    background:rgba(20,24,60,.55);color:#fff;font-size:22px;font-weight:700;touch-action:none}
+  .touch button.on{background:rgba(255,183,71,.75)}
+  @media (pointer:coarse){.touch{display:flex}}
+  #test-result{position:fixed;left:8px;top:8px;color:#9f9;font:12px monospace;z-index:9}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="960" height="600"></canvas></div>
+<div class="touch left">
+  <button id="t-left" aria-label="steer left">&#9664;</button>
+  <button id="t-right" aria-label="steer right">&#9654;</button>
+</div>
+<div class="touch right">
+  <button id="t-drift" aria-label="drift">DRIFT</button>
+  <button id="t-item" aria-label="use item">ITEM</button>
+  <button id="t-brake" aria-label="brake">&#9660;</button>
+  <button id="t-gas" aria-label="accelerate">&#9650;</button>
+</div>
+<div id="test-result"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
